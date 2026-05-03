@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Jan Saidl — saidl.info</title>
+		<meta name="description" content="Jan Saidl — Go developer, founder &amp; CTO at zerops.io. Building the infrastructure behind Zerops." />
+		<meta name="author" content="Jan Saidl" />
+		<meta property="og:title" content="Jan Saidl — saidl.info" />
+		<meta property="og:description" content="Go developer, founder &amp; CTO at zerops.io." />
+		<meta property="og:image" content="/e96bec74274429fa51a6584b344ca90018851054.png" />
+		<link rel="icon" type="image/png" href="/e96bec74274429fa51a6584b344ca90018851054.png" />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet" />
+		<link rel="stylesheet" href="/assets/css/main.css" />
+	</head>
+	<body>
+		<header class="nav">
+			<a class="nav__brand" href="/">JAN SAIDL</a>
+			<span class="nav__meta">saidl.info / 2026</span>
+		</header>
+
+		<main class="page">
+			<section class="hero">
+				<div class="hero__image">
+					<img src="/e96bec74274429fa51a6584b344ca90018851054.png" alt="Saidl gopher" />
+				</div>
+				<div class="hero__text">
+					<h1 class="display">
+						<span>JAN</span>
+						<span>SAIDL</span>
+					</h1>
+					<p class="hero__subtitle">Go developer · founder &amp; CTO at zerops.io</p>
+				</div>
+			</section>
+
+			<section class="bio">
+				<p class="bio__lead">
+					I build infrastructure. Most of what runs under
+					<a class="link-accent" href="https://zerops.io" target="_blank" rel="noopener">zerops.io</a>
+					— the runtime, the orchestration, the parts you don&rsquo;t see — has passed through my hands.
+				</p>
+				<p class="bio__body">
+					Founder &amp; CTO. Go since long before it was fashionable. Allergic to magic, fond of small primitives that compose well. If a system can be made simpler without losing what makes it useful, that&rsquo;s the version worth shipping.
+				</p>
+			</section>
+
+			<section class="contact">
+				<h2 class="section-label">Find me</h2>
+				<ul class="contact__list">
+					<li><a class="action" href="https://x.com/jansaidl" target="_blank" rel="noopener">&rarr; X / @jansaidl</a></li>
+					<li><a class="action" href="https://github.com/jansaidl" target="_blank" rel="noopener">&rarr; GitHub / jansaidl</a></li>
+					<li><button class="action action--copy" type="button" data-copy="jan.saidl" aria-label="Copy Discord username jan.saidl"><span class="action__label">&rarr; Discord / jan.saidl</span><span class="action__hint">click to copy</span></button></li>
+				</ul>
+			</section>
+		</main>
+
+		<footer class="foot">
+			<span>&copy; 2026 Jan Saidl</span>
+			<span>Hosted on <a class="link-ghost" href="https://zerops.io" target="_blank" rel="noopener">Zerops</a></span>
+		</footer>
+
+		<script>
+			document.querySelectorAll('[data-copy]').forEach(function (btn) {
+				var label = btn.querySelector('.action__label');
+				var hint = btn.querySelector('.action__hint');
+				btn.addEventListener('click', function () {
+					var value = btn.getAttribute('data-copy');
+					var done = function () {
+						var original = label.textContent;
+						var originalHint = hint ? hint.textContent : '';
+						label.textContent = '✓ copied — ' + value;
+						if (hint) hint.textContent = '';
+						setTimeout(function () {
+							label.textContent = original;
+							if (hint) hint.textContent = originalHint;
+						}, 1600);
+					};
+					if (navigator.clipboard && navigator.clipboard.writeText) {
+						navigator.clipboard.writeText(value).then(done, done);
+					} else {
+						var ta = document.createElement('textarea');
+						ta.value = value;
+						ta.style.position = 'fixed';
+						ta.style.opacity = '0';
+						document.body.appendChild(ta);
+						ta.select();
+						try { document.execCommand('copy'); } catch (e) {}
+						document.body.removeChild(ta);
+						done();
+					}
+				});
+			});
+		</script>
+	</body>
+</html>

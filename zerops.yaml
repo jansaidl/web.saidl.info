@@ -1,0 +1,11 @@
+zerops:
+  - setup: saidlinfo
+    build:
+      deployFiles: ./
+    run:
+      base: static
+      routing:
+        headers:
+          - for: "/"
+            values:
+              x-web-version: "1.0.0"
